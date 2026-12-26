@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم التركيز | Focus World</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- الشريط العلوي: يظهر في كل الشاشات ما عدا شاشة اللوجو -->
+    <header id="top-hud" class="top-hud hidden">
+      <div class="score-pill">
+        <span id="score-label">النقاط</span>: <strong id="global-score">0</strong> / 25
+      </div>
+      <div class="hud-spacer"></div>
+      <button id="back-btn" class="hud-btn hidden" type="button" onclick="goBack()">← رجوع</button>
+    </header>
+
+    <!-- 1. شاشة اللوجو (بدون أزرار، بدون نقاط، بدون رجوع - انتقال تلقائي) -->
+    <section id="screen-logo" class="screen active center-screen splash-screen">
+      <div class="splash-wrap">
+        <div class="logo-ring splash-ring">
+          <img
+            id="logo-img"
+            src="logo.png"
+            alt="Focus World Logo"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+          />
+          <div id="logo-fallback" class="logo-fallback" style="display:none;">🧠</div>
+        </div>
+        <h1 class="brand-name">Focus World</h1>
+        <p class="brand-sub">عالم التركيز</p>
+      </div>
+    </section>
+
+    <!-- 2. شاشة اختيار جميع اللغات (نقاط فقط بدون زر رجوع) -->
+    <section id="screen-lang" class="screen">
+      <div class="panel">
+        <div class="panel-logo">
+          <img src="logo.png" alt="" onerror="this.style.display='none'" />
+        </div>
+        <h2 id="lang-heading">اختر اللغة</h2>
+        <p id="lang-sub" class="muted">جميع اللغات متاحة</p>
+        <div id="lang-grid" class="lang-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة الأقسام (نقاط + زر رجوع يبدأ من هنا) -->
+    <section id="screen-categories" class="screen">
+      <div class="panel">
+        <div class="panel-logo">
+          <img src="logo.png" alt="" onerror="this.style.display='none'" />
+        </div>
+        <h2 id="cat-heading">اختر القسم</h2>
+        <p id="cat-sub" class="muted">5 أقسام • كل قسم 5 ألعاب (25 لعبة)</p>
+        <div id="categories-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. شاشة ألعاب القسم -->
+    <section id="screen-games" class="screen">
+      <div class="panel">
+        <h2 id="games-heading">ألعاب القسم</h2>
+        <p id="games-progress" class="muted"></p>
+        <div id="games-list" class="games-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. شاشة اللعب -->
+    <section id="screen-play" class="screen">
+      <div class="stage-banner" id="stage-banner">القسم 1 • مرحلة 1 / 25</div>
+      <div class="question-card">
+        <div class="play-meta">
+          <span id="play-cat-badge" class="chip"></span>
+          <span id="play-game-badge" class="chip"></span>
+        </div>
+        <h2 id="question-title">السؤال</h2>
+        <div id="question-visual" class="question-visual"></div>
+      </div>
+      <div id="options-box" class="options-box"></div>
+      <p id="play-feedback" class="feedback"></p>
+    </section>
+
+    <!-- 6. شاشة جيم أوفر -->
+    <section id="screen-gameover" class="screen center-screen">
+      <div class="panel result-panel gameover-panel">
+        <div class="result-icon">💥</div>
+        <h2 id="gameover-title">انتهت المحاولة!</h2>
+        <p id="gameover-desc" class="muted">لا بأس، حاول مرة أخرى لتتعلم!</p>
+        <div class="progress-box">
+          <div class="progress-row">
+            <span id="go-stage-label">المرحلة</span>: <strong id="go-stage">1 / 25</strong>
+          </div>
+          <div class="progress-track">
+            <div id="go-progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-row">
+            <span id="go-score-label">النقاط الحالية</span>: <strong id="go-score">0</strong> / 25
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="danger-btn" id="go-restart-btn" type="button" onclick="restartGame()">↻ إعادة اللعب</button>
+          <button class="ghost-btn" id="go-cats-btn" type="button" onclick="goCategoriesFromResult()">العودة للأقسام</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. شاشة المكسب (عند إنهاء الـ 25 لعبة وجمع 25 نقطة) -->
+    <section id="screen-win" class="screen center-screen">
+      <div class="panel result-panel win-panel">
+        <div class="result-icon">🏆</div>
+        <h2 id="win-title">مبروك! أنت بطل عالم التركيز</h2>
+        <p id="win-desc" class="muted">أكملت جميع المراحل الـ 25 بنجاح!</p>
+        <div class="trophy-box">
+          <strong id="win-score">25 / 25</strong>
+          <span id="win-full-label">النقاط كاملة!</span>
+          <div class="stars">★★★</div>
+        </div>
+        <div class="result-actions">
+          <button class="amber-btn" id="win-home-btn" type="button" onclick="restartGame()">العودة للبداية</button>
+          <button class="ghost-btn" id="win-cert-btn" type="button" onclick="toggleCertNote()">عرض الشهادة / الإنجازات</button>
+        </div>
+        <p id="cert-note" class="cert-note hidden"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
