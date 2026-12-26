@@ -1,0 +1,27 @@
+{
+  "name": "Focus World",
+  "short_name": "Focus World",
+  "id": "/focus-world/",
+  "start_url": "/focus-world/",
+  "scope": "/focus-world/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "auto",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "description": "25 educational focus and recognition games in Arabic and English.",
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
